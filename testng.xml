@@ -1,0 +1,12 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CineBook Suite" parallel="none" thread-count="1">
+    <test name="Selenium Operations">
+        <classes>
+            <class name="com.cinebook.tests.NavigationTest"/>
+            <class name="com.cinebook.tests.TextAndButtonTest"/>
+            <class name="com.cinebook.tests.ClickAndKeysTest"/>
+            <class name="com.cinebook.tests.CheckboxAndRadioTest"/>
+            <class name="com.cinebook.tests.ManageAndWindowTest"/>
+        </classes>
+    </test>
+</suite>

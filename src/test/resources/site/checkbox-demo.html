@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CineBook - Add-ons (Checkbox Demo)</title>
+<style>
+  body { font-family:Arial,sans-serif; max-width:480px; margin:40px auto; }
+  label { display:block; margin:10px 0; }
+  #summary { margin-top:20px; font-weight:bold; }
+</style>
+</head>
+<body>
+  <h2>Choose Your Add-ons</h2>
+  <label><input type="checkbox" id="chkPopcorn" data-label="Popcorn Combo"> Popcorn Combo</label>
+  <label><input type="checkbox" id="chkInsurance" data-label="Ticket Insurance" checked> Ticket Insurance</label>
+  <label><input type="checkbox" id="chkParking" data-label="Parking Pass"> Parking Pass</label>
+  <label><input type="checkbox" id="chkDisabledOption" data-label="Recliner Seat" disabled> Recliner Seat (Sold Out)</label>
+
+  <div id="summary"></div>
+
+  <script>
+    const boxes = document.querySelectorAll('input[type=checkbox]');
+    function updateSummary() {
+      const selected = Array.from(boxes).filter(b => b.checked).map(b => b.dataset.label);
+      document.getElementById('summary').textContent = 'Selected: ' + selected.join(', ');
+    }
+    boxes.forEach(b => b.addEventListener('change', updateSummary));
+    updateSummary();
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineBook | Movie Ticket Booking</title>
+<style>
+  :root { --ink:#1b1b2f; --bg:#f4f4fa; --accent:#d62839; --accent-dark:#a81e2c; --line:#dcdcea; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:var(--bg); }
+  header { position:sticky; top:0; z-index:10; background:#1b1b2f; color:#fff;
+           display:flex; align-items:center; justify-content:space-between; padding:12px 28px; flex-wrap:wrap; gap:10px; }
+  .brand { font-size:1.4rem; font-weight:bold; color:#ff5d6c; }
+  nav { display:flex; gap:20px; }
+  nav a { color:#e8e8f5; text-decoration:none; padding:4px 0; }
+  nav a.active, nav a:hover { color:#ff5d6c; border-bottom:2px solid #ff5d6c; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:6px; padding:10px 18px; font-size:.95rem; cursor:pointer; }
+  button:hover { background:var(--accent-dark); }
+  main { max-width:900px; margin:0 auto; padding:40px 24px 80px; }
+  .page { display:none; }
+  .page.active { display:block; }
+  h1 { font-size:2.3rem; line-height:1.2; margin-top:10px; }
+  h2 { margin-top:0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:24px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; }
+  .tag { display:inline-block; background:#ffe3e6; color:var(--accent-dark); border-radius:4px; padding:2px 8px; font-size:.8rem; margin-right:4px; }
+  form { background:#fff; border:1px solid var(--line); border-radius:10px; padding:24px; max-width:480px; }
+  label { display:block; margin:14px 0 4px; font-size:.9rem; }
+  input[type=text], input[type=email], input[type=tel], input[type=number] {
+    width:100%; padding:10px; border:1px solid #bbbbd0; border-radius:6px; font-size:1rem; }
+  .radio-row { display:flex; gap:20px; }
+  .radio-row label { display:inline-flex; align-items:center; gap:6px; margin:0; }
+  form button { margin-top:20px; }
+  .results { margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:480px; }
+  .results div { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .results span { display:block; font-size:1.4rem; font-weight:bold; color:var(--accent); margin-top:6px; }
+  #formSuccess { display:none; margin-top:18px; padding:14px; background:#e6f6e9; border:1px solid #a6d6ae; border-radius:8px; max-width:480px; }
+  #authModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:50; align-items:center; justify-content:center; }
+  #authModal.open { display:flex; }
+  .modal-box { background:#fff; padding:28px; border-radius:12px; width:340px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">&#127916; CineBook</div>
+  <nav>
+    <a class="nav-link" href="#home">Home</a>
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link" href="#calculator">Calculator</a>
+    <a class="nav-link" href="#movies">Movies</a>
+    <a class="nav-link" href="#booking">Booking</a>
+  </nav>
+  <button id="authBtn" type="button">Login</button>
+</header>
+
+<main>
+  <section id="page-home" class="page">
+    <h1>Book Your Favourite Movie Tickets Online</h1>
+    <p>Pick a movie, choose your seats and confirm your booking in under a minute.</p>
+    <div class="grid">
+      <div class="card"><h3>Now Showing</h3><p>The latest blockbusters in 2D, 3D and IMAX.</p></div>
+      <div class="card"><h3>Best Seats</h3><p>Choose Standard or Premium seats for the perfect view.</p></div>
+      <div class="card"><h3>Easy Booking</h3><p>Instant confirmation with no waiting in queues.</p></div>
+    </div>
+  </section>
+
+  <section id="page-about" class="page">
+    <h2>About CineBook</h2>
+    <p>CineBook is a simple online movie ticket booking system for cinemas across the city.</p>
+    <p>Our goal is to make booking a seat as easy as watching the movie.</p>
+  </section>
+
+  <section id="page-calculator" class="page">
+    <h2>Ticket Price Calculator</h2>
+    <p>Find out how much your tickets will cost before you book.</p>
+    <form id="ticketForm">
+      <label>Seat type</label>
+      <div class="radio-row">
+        <label><input type="radio" name="calcSeat" value="standard" checked> Standard</label>
+        <label><input type="radio" name="calcSeat" value="premium"> Premium</label>
+      </div>
+      <label for="calcTickets">Number of tickets</label>
+      <input type="number" id="calcTickets" value="2" min="1" max="20">
+      <label for="calcPrice">Price per ticket (₹)</label>
+      <input type="number" id="calcPrice" value="200" min="1">
+      <button type="submit">Calculate</button>
+    </form>
+    <div class="results">
+      <div>Total price<span id="resTotalPrice"></span></div>
+      <div>Booking fee<span id="resBookingFee"></span></div>
+    </div>
+  </section>
+
+  <section id="page-movies" class="page">
+    <h2>Now Showing</h2>
+    <div class="grid">
+      <div class="card"><h3>Galaxy Raiders</h3><span class="tag">Sci-Fi</span><span class="tag">3D</span><p>Shows: 10:00 AM, 2:30 PM, 7:00 PM</p></div>
+      <div class="card"><h3>Monsoon Melody</h3><span class="tag">Romance</span><p>Shows: 11:00 AM, 4:00 PM, 9:00 PM</p></div>
+      <div class="card"><h3>Laugh Riot</h3><span class="tag">Comedy</span><p>Shows: 12:30 PM, 5:30 PM, 8:30 PM</p></div>
+    </div>
+  </section>
+
+  <section id="page-booking" class="page">
+    <h2>Book Your Tickets</h2>
+    <form id="bookingForm">
+      <label for="name">Full name</label>
+      <input type="text" id="name" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone">
+      <button type="submit">Confirm Booking</button>
+    </form>
+    <div id="formSuccess"></div>
+  </section>
+</main>
+
+<div id="authModal">
+  <div class="modal-box">
+    <h3>Login</h3>
+    <label for="authEmail">Email</label>
+    <input type="email" id="authEmail">
+    <button type="button" id="authClose" style="margin-top:16px">Close</button>
+  </div>
+</div>
+
+<script>
+  const pages = ['home', 'about', 'calculator', 'movies', 'booking'];
+
+  function route() {
+    const hash = (location.hash || '#home').slice(1);
+    const id = pages.includes(hash) ? hash : 'home';
+    pages.forEach(p => document.getElementById('page-' + p).classList.toggle('active', p === id));
+    document.querySelectorAll('nav a.nav-link').forEach(a =>
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  function rupees(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+  function calculate() {
+    const tickets = parseFloat(document.getElementById('calcTickets').value) || 0;
+    const price = parseFloat(document.getElementById('calcPrice').value) || 0;
+    const seat = document.querySelector('input[name="calcSeat"]:checked').value;
+    const multiplier = seat === 'premium' ? 1.5 : 1;
+    document.getElementById('resTotalPrice').textContent = rupees(tickets * price * multiplier);
+    document.getElementById('resBookingFee').textContent = rupees(tickets * 30);
+  }
+  document.getElementById('ticketForm').addEventListener('submit', e => { e.preventDefault(); calculate(); });
+  calculate();
+
+  document.getElementById('bookingForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const box = document.getElementById('formSuccess');
+    box.textContent = 'Booking Confirmed! Thank you, ' + name + '. Your e-ticket has been sent to your email.';
+    box.style.display = 'block';
+  });
+
+  const modal = document.getElementById('authModal');
+  function openModal() { modal.classList.add('open'); document.getElementById('authEmail').focus(); }
+  function closeModal() { modal.classList.remove('open'); }
+  document.getElementById('authBtn').addEventListener('click', openModal);
+  document.getElementById('authClose').addEventListener('click', closeModal);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
